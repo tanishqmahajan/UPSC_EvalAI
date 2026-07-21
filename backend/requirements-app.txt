@@ -1,0 +1,11 @@
+fastapi==0.115.0
+mangum==0.17.0
+pymongo==4.15.5
+dnspython==2.6.1
+python-dotenv==1.0.1
+boto3==1.37.38
+pypdf==6.10.0
+langchain==1.2.15
+langchain-openai==1.1.12
+langgraph==1.1.6
+openai==2.31.0

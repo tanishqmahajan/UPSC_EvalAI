@@ -1,0 +1,42 @@
+# macOS
+.DS_Store
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# --- Frontend (Next.js) ---
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+
+# --- Backend (Python) ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Lambda build artifacts
+lambda-package/
+lambda-package.zip
+lambda-layer-app/
+lambda-layer-app.zip
+websocket-lambda-package/
+websocket-lambda-package.zip
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Editors
+.idea/
+.vscode/

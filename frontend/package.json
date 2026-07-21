@@ -1,0 +1,31 @@
+{
+  "name": "kapil-divya-race-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@blocknote/core": "^0.51.4",
+    "@blocknote/mantine": "^0.51.4",
+    "@blocknote/react": "^0.51.4",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@mantine/core": "^8.3.18",
+    "@mantine/hooks": "^8.3.18",
+    "@tanstack/react-virtual": "^3.14.5",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.23.0",
+    "next": "14.2.25",
+    "pdfjs-dist": "^6.0.227",
+    "plotly.js-dist-min": "^3.6.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-plotly.js": "^2.6.0",
+    "reactflow": "^11.11.4"
+  }
+}
