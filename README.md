@@ -1,13 +1,13 @@
 # UPSC EvalAI
 
-A study platform for UPSC aspirants, built around the part of the exam that decides it:
+A web platform for UPSC aspirants, built around the part of the exam that decides it:
 writing Mains answers. Upload an answer PDF and get it back marked in red ink, keep your
 notes in a searchable drive, and ask questions that are answered from your own material
 rather than the open internet.
 
 > **Setting up the project or contributing code?** All install, configuration, API, and
 > deployment details live in **[CONTRIBUTING.md](CONTRIBUTING.md)**. This page is about
-> *what the app does* and *how to use it*.
+> *what it does* and *how to use it*.
 
 ## What's inside
 
@@ -49,12 +49,12 @@ These three are one pipeline: material is only searchable once you've indexed it
 
 ### Usage & credits
 
-**Usage** shows your AI-token consumption and a **credits balance**. Tap **Add credits**
-to top up via the in-app payment checkout. You're prompted before an action that would
+**Usage** shows your AI-token consumption and a **credits balance**. Click **Add credits**
+to top up via the browser payment checkout. You're prompted before an action that would
 exhaust your balance, so nothing fails midway.
 
 ## Tech at a glance
 
-Next.js (App Router) frontend · FastAPI backend on AWS Lambda · MongoDB · S3 / Backblaze
-B2 storage · AWS Textract OCR · OpenAI (chat, realtime voice, TTS, transcription,
-embeddings). Full architecture, setup, and deployment: **[CONTRIBUTING.md](CONTRIBUTING.md)**.
+Next.js (App Router) web frontend · FastAPI backend on AWS Lambda · MongoDB · S3 /
+Backblaze B2 storage · AWS Textract OCR · OpenAI (chat + embeddings) · Razorpay.
+Full architecture, setup, and deployment: **[CONTRIBUTING.md](CONTRIBUTING.md)**.

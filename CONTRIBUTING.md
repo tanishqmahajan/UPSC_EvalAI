@@ -3,7 +3,7 @@
 Setup, configuration, API reference, and deployment for Dias. For what the app does and
 how to use it, see the [README](README.md).
 
-- **Frontend:** Next.js (App Router). Can also be packaged as a mobile app via Capacitor.
+- **Frontend:** Next.js (App Router). Web only.
 - **Backend:** FastAPI served on AWS Lambda via Mangum (also runs locally with Uvicorn).
 - **Data/infra:** MongoDB (Atlas), AWS S3 / Backblaze B2 (media + PDF storage), AWS
   Textract (OCR), OpenAI (chat, realtime voice, TTS, Whisper transcription, embeddings),
