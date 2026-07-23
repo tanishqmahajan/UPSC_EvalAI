@@ -1,4 +1,4 @@
-# Dias — UPSC Preparation Workspace
+# UPSC EvalAI
 
 A study platform for UPSC aspirants, built around the part of the exam that decides it:
 writing Mains answers. Upload an answer PDF and get it back marked in red ink, keep your
