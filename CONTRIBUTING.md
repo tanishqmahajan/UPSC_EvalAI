@@ -12,7 +12,7 @@ how to use it, see the [README](README.md).
 ## Project structure
 
 Routes marked **(hidden)** are built and routable, but commented out of the navigation in
-`app/components/MainMenu.js` — see [README](README.md#not-currently-enabled).
+`app/components/MainMenu.js`.
 
 ```
 frontend/

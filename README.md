@@ -19,23 +19,6 @@ rather than the open internet.
 | **💬 QnA** | Ask questions and get answers grounded in your own indexed content, with inline citations back to the source page. |
 | **📊 Usage & credits** | Your AI-token consumption and a credits balance you can top up in-app. |
 
-### Not currently enabled
-
-The following are built and present in the codebase, but hidden from the app's navigation
-and not advertised on the marketing pages. Re-enable them by uncommenting the relevant
-entries in [`frontend/app/components/MainMenu.js`](frontend/app/components/MainMenu.js).
-
-| Feature | What it does |
-| ------- | ------------ |
-| **⚖️ Interview** | A virtual 5-member UPSC board with distinct voices. Turn-based spoken Q&A, a 20–30 min timer, and a final report scored on the 7 official interview qualities. |
-| **🎙 Study Recorder** | Record audio, video, screen, or a "call" study session. Uploads stream to storage live and auto-finalize if you close the tab. |
-| **🎯 Goals** | A goal tree — goals, sub-tasks (nodes), metrics, templates, dependencies, reminders, and per-goal analytics/forecasts. |
-| **📅 Day Tracker** | A day activity tracker with custom categories to log how your time is spent. Formerly the signed-in home page (`/home`). |
-| **🧠 Mind Map** | Build and save mind maps to organise topics visually. |
-| **🗒 Noter** | Block-based note documents with autosave and full version history. |
-| **📈 Analytics** | Dashboards for study and goal progress. |
-| **🤖 Voice Assistant** | A hands-free companion that talks with you and can drive the app. |
-
 ## How to use
 
 Create an account, and you'll land on Answer Eval. Use the side menu to move between
