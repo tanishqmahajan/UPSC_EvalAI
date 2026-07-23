@@ -20,7 +20,7 @@ export default function PublicFooter() {
         <Link href="/about">About</Link>
         <Link href="/contact">Contact</Link>
         {signedIn ? (
-          <Link href="/home">Go to app</Link>
+          <Link href="/answer-eval">Go to app</Link>
         ) : (
           <Link href="/auth/signin">Sign in</Link>
         )}

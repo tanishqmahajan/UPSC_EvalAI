@@ -45,7 +45,7 @@ function VerifyOtpInner() {
     try {
       const data = await apiVerifyOtp({ email, otp: code });
       signIn(data);
-      router.replace("/home");
+      router.replace("/answer-eval");
     } catch (err) {
       setError(
         friendlyError(err, "That code didn't work — double-check the 6 digits and try again.")

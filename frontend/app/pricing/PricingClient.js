@@ -24,8 +24,8 @@ export default function PricingClient() {
         <span className="lp-doc-eyebrow">Pricing</span>
         <h1>Plans that scale with your prep.</h1>
         <p className="lp-doc-lede">
-          Start free. Move to Pro or Max when you need more mock interviews, answer
-          evaluations, and storage — or just top up credits and pay per use, no plan required.
+          Start free. Move to Pro or Max when you need more answer evaluations, searches,
+          and storage — or just top up credits and pay per use, no plan required.
         </p>
       </div>
       <PlanCards currentPlan={null} onChoosePlan={handleChoosePlan} />

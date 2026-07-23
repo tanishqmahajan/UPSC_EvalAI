@@ -10,18 +10,15 @@ import Icon from "./Icon";
 
 const FREE_FEATURES = (storageGb) => [
   `${storageGb} GB storage`,
-  "Time tracking",
-  "Goal management",
-  "Analytics",
-  "Recorder",
-  "Mind maps",
+  "Answer evaluation",
+  "Semantic PDF search",
+  "Content-grounded QnA",
 ];
 
 function paidFeatures(plan, quota) {
   const qna = quota.qna === null || quota.qna === undefined ? "Unlimited QnA" : `${quota.qna} QnA questions`;
   return [
     `${plan.storage_gb} GB storage`,
-    `${quota.interview} mock interviews`,
     `${quota.answer_eval} answer evaluations`,
     qna,
     "Everything in Free",

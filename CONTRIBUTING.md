@@ -1,7 +1,7 @@
 # Contributing / Developer Guide
 
-Setup, configuration, API reference, and deployment for Racing Task. For what the app
-does and how to use it, see the [README](README.md).
+Setup, configuration, API reference, and deployment for Dias. For what the app does and
+how to use it, see the [README](README.md).
 
 - **Frontend:** Next.js (App Router). Can also be packaged as a mobile app via Capacitor.
 - **Backend:** FastAPI served on AWS Lambda via Mangum (also runs locally with Uvicorn).
@@ -11,23 +11,28 @@ does and how to use it, see the [README](README.md).
 
 ## Project structure
 
+Routes marked **(hidden)** are built and routable, but commented out of the navigation in
+`app/components/MainMenu.js` — see [README](README.md#not-currently-enabled).
+
 ```
 frontend/
   app/
-    page.js            # race home
-    recorder/          # study session recorder
-    interview/         # UPSC interview panel
-    answer-eval/       # Mains answer evaluation
+    page.js            # public marketing landing page
+    answer-eval/       # Mains answer evaluation — signed-in landing page
     content/           # file drive
     search/            # PDF search
     qna/               # Q&A assistant
-    goals/             # Universal Goal OS
-    mission/           # mission / journey
-    mindmap/           # mind map studio
-    analytics/         # dashboards
     usage/             # AI-token usage + credits (Razorpay)
-    syllabus/          # progress hub
-    auth/              # signin / signup / OTP
+    settings/          # account settings
+    auth/              # signin / signup / OTP / password reset
+    about/ contact/ pricing/ how-to-use/   # public marketing pages
+    home/              # (hidden) day tracker; was the signed-in home page
+    interview/         # (hidden) UPSC interview panel
+    recorder/          # (hidden) study session recorder
+    goals/             # (hidden) Universal Goal OS
+    analytics/         # (hidden) dashboards
+    mindmap/           # (hidden) mind map studio
+    noter/             # (hidden) block editor with version history
     components/        # MainMenu, agent widget, RazorpayCheckout, trackers, …
     lib/               # auth, agent, goal, payment client helpers
     globals.css
@@ -43,11 +48,15 @@ backend/
     *_domain.py          # feature logic (session, interview, answer_eval, content, …)
     payment_domain.py    # Razorpay orders + signature verification + credits
     auth_service.py / auth_router.py
+  websocket_lambda/      # separate WebSocket API Lambda (auth, connections, broadcast)
   requirements.txt        # local dev deps
   requirements-app.txt    # Lambda layer deps
   build_app_layer.sh      # builds the dependency Lambda layer
   build_lambda_package.sh # builds the app-code Lambda zip
 ```
+
+The backend still serves every endpoint, including those behind hidden routes — hiding a
+feature is a frontend-navigation change only.
 
 ## Run the frontend (Next.js)
 
@@ -108,7 +117,7 @@ Key environment variables (see `backend/.env.example` for the full list):
 
 Auth: send `X-API-Key: <key>` when `AUTH_REQUIRED=true`. `/`, `/docs`, `/auth/*` are public.
 
-- **Race:** `GET /state`, `POST /points`, `POST /points/delete`, `POST /reset`, `GET /days`, `GET /syllabus`, `GET /mission-control`
+- **Race:** `GET /state`, `POST /points`, `POST /points/delete`, `POST /reset`, `GET /days`
 - **Recorder:** `POST /sessions`, `GET /sessions`, `GET /sessions/{id}`, `POST /sessions/{id}/status|notes|heartbeat|delete`, multipart (`/multipart/start|presign-part|complete|abort`), per-chunk (`/chunk/presign-url`, `/chunks/concat`), `GET /sessions/{id}/playback-url`
 - **Interview:** `POST /interview/start`, `POST /interview/{id}/answer`, `POST /interview/{id}/report`, `GET /interview/{id}`, `GET /interview`
 - **Answer Eval:** `POST /answer-eval/presign`, `POST /answer-eval/{id}/evaluate` (body optional — question/subject/marks are captured at presign), `GET /answer-eval`, `GET /answer-eval/{id}`
@@ -116,13 +125,15 @@ Auth: send `X-API-Key: <key>` when `AUTH_REQUIRED=true`. `/`, `/docs`, `/auth/*`
 - **PDF Search:** `POST /pdf-search/presign-upload|index`, `GET /pdf-search/query` (`course` = a goal id or `global`)
 - **QnA:** `GET/POST /qna/sessions`, `GET /qna/sessions/{id}/messages`, `POST /qna/ask`
 - **Goals:** `GET/POST /goals`, `GET/PATCH/DELETE /goals/{id}`, `/goals/{id}/tree|activity|analytics|dependencies|recurring`, `/nodes*`, `/metrics*`, `/templates*`, `/dependencies*`, `/reminders*`, `/recurring*`, `/attachments*`, `POST /ai/generate|daily-plan`, `POST /forecast`, `POST /review`, `GET /dashboard|calendar|search`
-- **Mission / Journey:** `GET/PUT /mission`, `GET /mission/options`, `GET /mission-control`
 - **Mind Map:** `GET/POST /mindmaps`, `GET/PUT/DELETE /mindmaps/{id}`
+- **Noter:** `GET/POST /noter/docs`, `GET/PUT/DELETE /noter/docs/{id}`, `/noter/docs/{id}/versions|restore|assets/*`, `/noter/folders*`, `/noter/items/{copy|move|rename|delete|duplicate}`
+- **Groups & leaderboard:** `/groups*`, `GET /leaderboard`, `/live*` (WebSocket-backed sessions)
 - **Tracker:** `GET/POST /tracker/activities`, `PUT/DELETE /tracker/activities/{id}`, `GET/POST/DELETE /tracker/categories`, `GET /tracker/summary`
 - **Agent v2:** `POST /agent-v2/create-agent|realtime/token|chat|memory|entries/prepare|entries/log`, plus `/agent-v2/context|search/*|reports/*|recommendations/*|state/range|aggregates/*`
-- **Payments:** `POST /payments/create-order`, `POST /payments/verify`, `GET /payments/credits`
+- **Payments & plans:** `POST /payments/create-order`, `POST /payments/verify`, `GET /payments/credits`, `GET /plans`, `/razorpay/*` (webhooks)
 - **Storage/Usage:** `GET /storage`
-- **Auth:** `POST /auth/signup|verify-otp|resend-otp|signin`, `GET /user/me`
+- **Misc:** `POST /contact`, `/extras*`, `/notifications*`, `/report*`
+- **Auth:** `POST /auth/signup|verify-otp|resend-otp|signin|forgot-password|reset-password`, `GET /user/me`
 
 ## Deploy (AWS Lambda + API Gateway + MongoDB)
 
@@ -210,4 +221,3 @@ live on **AWS S3** (default) or **Backblaze B2**:
   network/VPN blocking port `27017` — not the code.
 - Outbound HTTP from the backend sets an explicit `User-Agent`; some providers
   (e.g. Resend behind Cloudflare) reject the default `Python-urllib` agent with a 403.
-- `svias/` (a reference UPSC interview prototype) is not part of the deployable app.

@@ -1,7 +1,7 @@
 /* Landing page structures that don't exist in the global lp-* system:
-   hero board vignette, feature story hierarchy, pricing panel, quiet line. */
+   hero answer-sheet vignette, feature story hierarchy, pricing panel, quiet line. */
 
-/* ---------- Hero: interview-board vignette ---------- */
+/* ---------- Hero: marked answer-sheet vignette ---------- */
 
 .heroArt {
   display: flex;
@@ -11,7 +11,7 @@
   min-width: 0;
 }
 
-.board {
+.sheet {
   width: 100%;
   max-width: 460px;
   background: var(--card, var(--card));
@@ -21,85 +21,101 @@
   box-shadow: 0 8px 22px rgba(8, 12, 30, 0.25);
 }
 
-.boardHead {
+.sheetHead {
   display: flex;
   align-items: center;
   gap: 10px;
+  margin: 0;
   font-size: 14.5px;
   font-weight: 700;
+  line-height: 1.45;
   color: var(--text, var(--text));
 }
 
-.boardHeadIcon {
+.sheetHeadIcon {
   display: inline-flex;
   color: var(--blue, var(--blue-text));
   flex: none;
 }
 
-.seats {
+/* Score sits hard right of the question, the way a marked paper reads. */
+.sheetScore {
+  margin-left: auto;
+  flex: none;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--red, var(--red-text));
+}
+
+.sheetScoreMax {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.sheetLines {
   list-style: none;
   margin: 18px 0;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px 14px;
-}
-
-.seat {
-  display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  min-width: 52px;
+  gap: 10px;
 }
 
-.seatAvatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--sunken);
-  border: 1px solid var(--border-strong);
+.sheetLine {
   display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.sheetText {
+  color: var(--text, var(--text));
+}
+
+/* Red strike-through is the product's actual marking gesture, not decoration. */
+.sheetStruck {
+  color: var(--muted, var(--muted));
+  text-decoration: line-through;
+  text-decoration-color: var(--red, var(--red-text));
+  text-decoration-thickness: 2px;
+}
+
+.sheetNote {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  color: var(--muted, var(--muted));
-}
-
-.seatChair .seatAvatar {
-  border-color: rgba(var(--blue-rgb), 0.55);
-  color: var(--blue, var(--blue-text));
-}
-
-.seatRole {
-  font-size: 11px;
+  gap: 4px;
+  flex: none;
+  font-size: 11.5px;
   font-weight: 600;
-  color: var(--muted, var(--muted));
-  white-space: nowrap;
+  font-style: italic;
+  color: var(--red, var(--red-text));
 }
 
-.question {
+.sheetComment {
   background: var(--sunken);
   border: 1px solid var(--card-border, var(--card-border));
   border-radius: 12px;
   padding: 12px 14px;
 }
 
-.questionWho {
+.sheetCommentWho {
   margin: 0 0 4px;
   font-size: 11.5px;
   font-weight: 700;
-  color: var(--blue, var(--blue-text));
+  color: var(--red, var(--red-text));
 }
 
-.questionText {
+.sheetCommentText {
   margin: 0;
   font-size: 14px;
   line-height: 1.55;
   color: var(--text, var(--text));
 }
 
-.boardCaption {
+.sheetCaption {
   margin: 0;
   max-width: 360px;
   text-align: center;
@@ -203,24 +219,6 @@
   color: var(--text, var(--text));
 }
 
-.alsoRow {
-  margin: 24px 0 0;
-  text-align: center;
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--muted, var(--muted));
-}
-
-.alsoRow strong {
-  color: var(--text, var(--text));
-  font-weight: 700;
-}
-
-.alsoSep {
-  margin: 0 8px;
-  color: var(--faint);
-}
-
 /* ---------- Start free ---------- */
 
 .pricingPanel {
@@ -280,18 +278,16 @@
 }
 
 @media (max-width: 400px) {
-  .board {
+  .sheet {
     padding: 16px;
   }
-  .seats {
-    gap: 10px;
+  .sheetLines {
+    gap: 12px;
   }
-  .seat {
-    min-width: 48px;
-  }
-  .seatAvatar {
-    width: 36px;
-    height: 36px;
+  /* Margin notes drop below their line rather than squeezing it. */
+  .sheetLine {
+    flex-direction: column;
+    gap: 3px;
   }
 }
 

@@ -1,10 +1,9 @@
-# Racing Task — UPSC Prep Platform
+# Dias — UPSC Preparation Workspace
 
-A study & productivity platform for UPSC aspirants. It began as a two-person points
-race and grew into a full preparation suite: record and review study sessions, sit a
-voice mock-interview panel, get your Mains answers auto-evaluated, organise your
-material in a searchable drive, plan goals and missions, and study alongside a voice AI
-assistant.
+A study platform for UPSC aspirants, built around the part of the exam that decides it:
+writing Mains answers. Upload an answer PDF and get it back marked in red ink, keep your
+notes in a searchable drive, and ask questions that are answered from your own material
+rather than the open internet.
 
 > **Setting up the project or contributing code?** All install, configuration, API, and
 > deployment details live in **[CONTRIBUTING.md](CONTRIBUTING.md)**. This page is about
@@ -13,78 +12,63 @@ assistant.
 ## What's inside
 
 | Feature | What it does |
-|---------|--------------|
-| **🏁 Race (Home)** | A points race between two aspirants. Log activities — new class (+3), revision (+2), ticket (+4) — and track daily scores, history, and milestones. |
-| **🎙 Study Recorder** | Record audio, video, screen, or a "call" (camera + screen) study session. Uploads stream to storage live, survive brief network drops, and auto-finalize if you close the tab. Add notes to each session. |
-| **⚖️ Interview** | A virtual 5-member UPSC board with distinct voices. Turn-based spoken Q&A (you speak, it transcribes; it replies aloud), a 20–30 min timer, and a final report scored on the 7 official interview qualities. |
-| **📝 Answer Eval** | Upload a Mains answer PDF (typed or handwritten). It reads the answer, evaluates it UPSC-style, and writes red-ink marks + margin comments back onto your PDF. |
-| **🎯 Goals** | A flexible goal tree — goals, sub-tasks (nodes), metrics, templates, dependencies, reminders, and per-goal analytics/forecasts. |
-| **🚩 Mission / Journey** | Set an overarching mission with a target date and track progress across your goals. |
+| ------- | ------------ |
+| **📝 Answer Eval** | Upload a Mains answer PDF (typed or handwritten). It reads every question on the page, evaluates it UPSC-style, and writes red-ink marks + margin comments back onto your PDF, with a score per question. This is the signed-in landing page. |
 | **📂 Content** | A personal file drive: folders, upload, move/copy/rename, download, and preview. Mark any PDF "searchable" to feed it into Search & QnA. |
-| **🔎 Search** | Semantic search across your indexed PDFs. Scope results to a specific goal, or search everything ("global"). |
+| **🔎 Search** | Semantic search across your indexed PDFs — matches meaning, not keywords. |
 | **💬 QnA** | Ask questions and get answers grounded in your own indexed content, with inline citations back to the source page. |
+| **📊 Usage & credits** | Your AI-token consumption and a credits balance you can top up in-app. |
+
+### Not currently enabled
+
+The following are built and present in the codebase, but hidden from the app's navigation
+and not advertised on the marketing pages. Re-enable them by uncommenting the relevant
+entries in [`frontend/app/components/MainMenu.js`](frontend/app/components/MainMenu.js).
+
+| Feature | What it does |
+| ------- | ------------ |
+| **⚖️ Interview** | A virtual 5-member UPSC board with distinct voices. Turn-based spoken Q&A, a 20–30 min timer, and a final report scored on the 7 official interview qualities. |
+| **🎙 Study Recorder** | Record audio, video, screen, or a "call" study session. Uploads stream to storage live and auto-finalize if you close the tab. |
+| **🎯 Goals** | A goal tree — goals, sub-tasks (nodes), metrics, templates, dependencies, reminders, and per-goal analytics/forecasts. |
+| **📅 Day Tracker** | A day activity tracker with custom categories to log how your time is spent. Formerly the signed-in home page (`/home`). |
 | **🧠 Mind Map** | Build and save mind maps to organise topics visually. |
-| **📅 Tracker** | A day activity tracker with custom categories to log how your time is spent. |
-| **📊 Analytics & Usage** | Dashboards for study/goal progress, plus a usage view with your AI-token consumption and a credits balance you can top up. |
-| **🤖 Voice Assistant** | A hands-free study companion that talks with you and can drive the app — switch pages, control the recorder, and log entries for you. |
+| **🗒 Noter** | Block-based note documents with autosave and full version history. |
+| **📈 Analytics** | Dashboards for study and goal progress. |
+| **🤖 Voice Assistant** | A hands-free companion that talks with you and can drive the app. |
 
 ## How to use
 
-Open the app, create an account, and pick a feature from the top menu.
+Create an account, and you'll land on Answer Eval. Use the side menu to move between
+features — your data is saved to your account.
 
 ### Getting started
+
 1. **Sign up** at `/auth/signup` with your name, email, and phone. You'll get a
    one-time code by email — enter it to verify and you're in.
-2. Use the **top menu** to move between features. Your data is saved to your account.
-
-### Race (Home)
-The landing page. Tap **+ New Class**, **+ Revision**, or **+ Ticket** to add points for
-the day. Scores, day-by-day history, and milestones update live.
-
-### Study Recorder
-1. Go to **Recorder**, choose a mode (audio / video / screen / call) and start.
-2. Recording uploads as you go, so a dropped connection or closed tab won't lose your
-   session — it finalizes on its own.
-3. Stop when done; play it back and add notes from the session list.
-
-### Interview
-1. Open **Interview** and start a session — a 5-member panel greets you.
-2. Answer each question **by voice**; the panel listens, then asks the next one.
-3. A timer runs (~20–30 min). End early or let it finish to get a **scored report** on
-   the seven official qualities.
+2. You land on **Answer Eval**. Open the side menu for Content, Search, and QnA.
 
 ### Answer Eval
-1. Go to **Answer Eval**, enter the **question**, **subject**, and **max marks**, then
-   upload your answer **PDF**.
+
+1. Enter the **question**, **subject**, and **max marks**, then upload your answer **PDF**.
 2. Evaluation runs in the background — no need to wait on the page.
 3. Reopen it from **My Answers** to see your score and download the **marked PDF** with
    red-ink corrections and margin comments.
 
-### Goals, Mission & Tracker
-- **Goals:** create a goal, break it into sub-tasks and metrics, and track progress.
-  Use templates to reuse structures, set reminders, and view analytics/forecasts.
-- **Mission:** define your top mission and target date; progress rolls up from goals.
-- **Tracker:** log daily activities under your own categories to see where time goes.
-
 ### Content → Search → QnA
+
+These three are one pipeline: material is only searchable once you've indexed it.
+
 1. In **Content**, upload PDFs into folders. Open a file's menu and choose **Make
-   searchable** — pick a **goal** it belongs to, or **Global (all goals)**.
-2. Once indexed, use **Search** to find passages by meaning. Filter by a goal (which
-   also surfaces global material) or search across everything.
+   searchable**.
+2. Once indexed, use **Search** to find passages by meaning.
 3. Use **QnA** to ask questions in plain language — answers are grounded only in your
    indexed content and cite the exact source page.
 
-### Mind Map
-Open **Mind Map** to create, edit, and save maps for organising a topic visually.
+### Usage & credits
 
-### Analytics, Usage & Credits
-- **Analytics** shows study and goal dashboards.
-- **Usage** shows your AI-token consumption and a **credits balance**. Tap **Add credits**
-  to top up via the in-app payment checkout.
-
-### Voice Assistant
-The floating assistant lets you study hands-free — talk to it and it can navigate the
-app, control the recorder, and log entries on your behalf.
+**Usage** shows your AI-token consumption and a **credits balance**. Tap **Add credits**
+to top up via the in-app payment checkout. You're prompted before an action that would
+exhaust your balance, so nothing fails midway.
 
 ## Tech at a glance
 

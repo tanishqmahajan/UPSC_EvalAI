@@ -27,7 +27,7 @@ export default function SigninPage() {
     try {
       const data = await apiSignin(form);
       signIn(data);
-      router.replace("/home");
+      router.replace("/answer-eval");
     } catch (err) {
       setError(friendlyError(err));
     } finally {

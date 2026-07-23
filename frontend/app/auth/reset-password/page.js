@@ -52,7 +52,7 @@ function ResetPasswordInner() {
     try {
       const data = await apiResetPassword({ email, otp, newPassword });
       signIn(data);
-      router.replace("/home");
+      router.replace("/answer-eval");
     } catch (err) {
       setError(friendlyError(err, "That code didn't work — double-check the 6 digits and try again."));
       setLoading(false);

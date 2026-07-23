@@ -10,8 +10,8 @@ export const metadata = {
   // as the site name instead of the bare domain).
   title: { absolute: "Dias — All-in-one UPSC preparation workspace" },
   description:
-    "Prepare for UPSC in one place: record study sessions, take AI mock interviews, " +
-    "get Mains answers evaluated, search your notes, plan goals, and study with an AI buddy.",
+    "Prepare for UPSC in one place: get Mains answers evaluated in red ink, ask " +
+    "questions grounded in your own notes, and search everything you've written.",
   alternates: { canonical: "/" },
 };
 
@@ -40,19 +40,13 @@ const jsonLd = {
       applicationCategory: "EducationApplication",
       operatingSystem: "Web",
       description:
-        "An all-in-one UPSC preparation workspace: day tracking, goal monitoring and " +
-        "analytics, task monitoring, AI Mains answer evaluation, voice mock interviews, " +
-        "content storage and semantic search, and content-grounded QnA.",
+        "An all-in-one UPSC preparation workspace: AI Mains answer evaluation with " +
+        "red-ink marking, content storage and semantic search, and content-grounded QnA.",
       featureList: [
-        "Day tracking",
-        "Goal monitoring and analytics",
-        "Task monitoring",
         "UPSC Mains answer evaluation",
-        "AI mock interviews",
         "Store and search study content",
+        "Semantic PDF search",
         "Content-grounded QnA",
-        "Mind maps",
-        "Study session recorder",
       ],
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     },

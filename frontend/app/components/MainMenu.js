@@ -8,13 +8,9 @@ import { useCredits } from "../lib/credits";
 import Icon from "./Icon";
 
 // Grouped to match the hierarchy the landing page itself states: "Three tools
-// carry most of the weight" (Interview, Answer Eval, QnA). Home stays
-// ungrouped since it's the daily entry point, not a peer of a category.
+// carry most of the weight" (Interview, Answer Eval, QnA). Answer Eval leads —
+// it's the signed-in landing page, so it's the daily entry point.
 const NAV_GROUPS = [
-  {
-    heading: null,
-    items: [{ key: "home", label: "Home", href: "/home", icon: "home" }],
-  },
   {
     heading: "Core tools",
     items: [

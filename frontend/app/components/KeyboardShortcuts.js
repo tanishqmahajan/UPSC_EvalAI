@@ -1,6 +1,6 @@
 "use client";
 // App-wide navigation accelerators for daily users: "g" then a letter jumps to
-// a section (e.g. g h -> /home), "/" jumps to Search, "?" opens the help guide.
+// a section (e.g. g e -> /answer-eval), "/" jumps to Search, "?" opens the help guide.
 // Disabled while focus is in a text field so normal typing is never hijacked.
 
 import { useEffect, useRef } from "react";

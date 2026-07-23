@@ -37,7 +37,7 @@ export default function PublicNav() {
       </nav>
       <nav className="lp-nav-actions">
         {signedIn ? (
-          <Link href="/home" className="lp-btn primary">Go to app</Link>
+          <Link href="/answer-eval" className="lp-btn primary">Go to app</Link>
         ) : (
           <>
             <Link href="/auth/signin" className="lp-btn ghost">Sign in</Link>
